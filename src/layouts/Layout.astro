@@ -1,0 +1,112 @@
+---
+export interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Kontraktor Bangunan Terpercaya di Bandung - Keramik Bangunan Bandung (KBB)",
+	description = "Jasa kontraktor profesional di Bandung. Solusi konstruksi satu pintu dari desain hingga serah terima kunci dengan garansi struktur dan pengerjaan tepat waktu.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta
+			name="keywords"
+			content="kontraktor bandung, renovasi rumah bandung, jasa konstruksi, tukang bangunan, keramik bangunan bandung"
+		/>
+
+		<!-- Open Graph -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="id_ID" />
+
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body class="bg-dark text-white font-sans antialiased overflow-x-hidden">
+		<slot />
+
+		<!-- Chatbot Scripts -->
+		<script src="/chatbot/index.global.js" is:inline></script>
+		<script src="/chatbot/sample-data.js" is:inline></script>
+		<script src="/chatbot/assistant-config.js" is:inline></script>
+		<script src="/chatbot/ui-templates.js" is:inline></script>
+		<link rel="stylesheet" href="/chatbot/chatbot.css" />
+	</body>
+</html>
+
+<style is:global>
+	@tailwind base;
+	@tailwind components;
+	@tailwind utilities;
+
+	/* Smooth Scroll */
+	html {
+		scroll-behavior: smooth;
+	}
+
+	/* Custom Scrollbar */
+	::-webkit-scrollbar {
+		width: 8px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: hsl(210, 30%, 15%);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: hsl(200, 80%, 40%);
+		border-radius: 4px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: hsl(200, 80%, 50%);
+	}
+
+	/* Animations */
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes float {
+		0%,
+		100% {
+			transform: translateY(0px);
+		}
+		50% {
+			transform: translateY(-10px);
+		}
+	}
+
+	.animate-fade-in-up {
+		animation: fadeInUp 0.8s ease-out forwards;
+	}
+
+	.animate-float {
+		animation: float 3s ease-in-out infinite;
+	}
+</style>
